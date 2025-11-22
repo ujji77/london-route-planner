@@ -1,0 +1,77 @@
+/* Import Leaflet CSS first - must come before @tailwind */
+@import 'leaflet/dist/leaflet.css';
+@import 'leaflet-routing-machine/dist/leaflet-routing-machine.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  body {
+    @apply m-0 p-0 font-sans antialiased;
+    @apply bg-gray-100 text-gray-900;
+    /* Prevent rubber-banding on mobile */
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html,
+  body,
+  #root {
+    @apply h-full w-full overflow-hidden;
+  }
+}
+
+@layer components {
+
+  /* Custom scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    @apply w-1;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-gray-300/50 rounded-full hover:bg-gray-400/50 transition-colors;
+  }
+}
+
+/* Leaflet custom styles */
+.leaflet-container {
+  @apply h-full w-full z-0;
+  font-family: inherit;
+}
+
+/* Hide default routing container as we use custom UI */
+.leaflet-routing-container {
+  @apply hidden;
+}
+
+/* Custom marker icons */
+.leaflet-marker-icon {
+  filter: hue-rotate(200deg) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+}
+
+/* Animations */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
